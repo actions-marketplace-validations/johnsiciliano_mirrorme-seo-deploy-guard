@@ -1,6 +1,7 @@
 name: SEO deploy guard
 
-# Monorepo-only until the dedicated public action repository and v1 tag exist.
+# Copy this workflow into the repository whose preview deployment you want to
+# compare. MirrorMe does not need to be checked out alongside the Action.
 "on":
   workflow_dispatch:
     inputs:
@@ -18,9 +19,6 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - name: Check out MirrorMe
-        uses: actions/checkout@v4
-
       - name: Compare preview with production
         id: mirrorme
         uses: johnsiciliano/mirrorme-seo-deploy-guard@v1

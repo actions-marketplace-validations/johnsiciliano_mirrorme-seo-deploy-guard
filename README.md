@@ -8,14 +8,11 @@ production routes.
 The action is dependency-free, runs on GitHub's Node.js 24 action runtime, and
 writes a human-readable report to the job summary.
 
-## Current monorepo usage
+## Install
 
-Public installation is not available yet. The dedicated
-`johnsiciliano/mirrorme-seo-deploy-guard` repository and its `v1` tag have not
-been published, so `johnsiciliano/mirrorme-seo-deploy-guard@v1` is not a
-working installation target.
-
-Add the action to a workflow. No checkout of this repository is required:
+The public Action is released from this repository and is available on the
+[GitHub Marketplace](https://github.com/marketplace/actions/mirrorme-seo-deploy-guard).
+Add it directly to a workflow; no checkout of MirrorMe is required:
 
 ```yaml
 - name: Check the preview for SEO regressions
@@ -27,10 +24,10 @@ Add the action to a workflow. No checkout of this repository is required:
     preview-url: https://preview.example.dev
 ```
 
-`@v1` follows compatible v1 security and
-bug-fix releases. Production consumers should prefer the full 40-character
-commit SHA of a published release when they require an immutable dependency,
-and should not install from `main`.
+`@v1` follows compatible v1 security and bug-fix releases. Production
+consumers should prefer the full 40-character commit SHA of a published
+release when they require an immutable dependency, and should not install from
+`main`.
 
 ## Create the secret
 
@@ -75,9 +72,6 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - name: Check out MirrorMe
-        uses: actions/checkout@v4
-
       - name: Compare preview with production
         id: mirrorme
         uses: johnsiciliano/mirrorme-seo-deploy-guard@v1

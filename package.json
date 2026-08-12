@@ -1,6 +1,6 @@
 {
   "name": "@mirrorme/seo-deploy-guard-action",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "GitHub Action for blocking SEO regressions with MirrorMe.",
   "license": "Apache-2.0",
