@@ -1,0 +1,15 @@
+{
+  "name": "@mirrorme/seo-deploy-guard-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action for blocking SEO regressions with MirrorMe.",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --test index.test.js",
+    "test": "node --test index.test.js"
+  }
+}

@@ -1,0 +1,70 @@
+name: MirrorMe SEO deploy guard
+description: Capture production and preview sites, then block SEO regressions with MirrorMe.
+author: Alcove Research LLC
+
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  api-key:
+    description: MirrorMe member API key scoped to captures:read and captures:write.
+    required: true
+  production-url:
+    description: Public production URL to use as the SEO baseline.
+    required: true
+  preview-url:
+    description: Public preview deployment URL to evaluate.
+    required: true
+  api-base:
+    description: MirrorMe API base URL.
+    required: false
+    default: https://api.mirrorme.cloud
+  max-pages:
+    description: Maximum pages captured from each deployment (1-100).
+    required: false
+    default: "25"
+  poll-timeout-seconds:
+    description: Maximum time to wait for both captures.
+    required: false
+    default: "600"
+  min-content-retention:
+    description: Minimum preview-to-production word-count ratio (0-1).
+    required: false
+    default: "0.5"
+  ignored-routes:
+    description: Comma- or newline-separated paths to exclude.
+    required: false
+    default: ""
+  allow-fork-previews:
+    description: Allow fork pull-request events after an explicit workflow trust review.
+    required: false
+    default: "false"
+  allow-unverified-event:
+    description: Allow an event other than workflow_dispatch or a provenance-checked pull_request.
+    required: false
+    default: "false"
+  fail-on-regression:
+    description: Fail the job when the guard finds a regression.
+    required: false
+    default: "true"
+
+outputs:
+  passed:
+    description: "true only when every deploy-guard check passed; false on regressions or run errors."
+  conclusion:
+    description: "Action result: success, failure, or error."
+  failed-checks:
+    description: Comma-separated failed check identifiers.
+  finding-count:
+    description: Number of blocking findings.
+  summary:
+    description: One-line result summary.
+  production-capture-id:
+    description: MirrorMe production capture ID, when creation succeeded.
+  preview-capture-id:
+    description: MirrorMe preview capture ID, when creation succeeded.
+
+runs:
+  using: node24
+  main: index.js

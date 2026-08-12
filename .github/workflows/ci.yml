@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Action check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # `action.yml` declares `using: node24`, so the tests run on the runtime
+      # the action actually executes under.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # No dependencies and no build step: GitHub downloads this repository
+      # as-is from the release tag, so what is committed here is what consumers
+      # run. `check` is `node --check index.js && node --test index.test.js`.
+      - run: npm run check

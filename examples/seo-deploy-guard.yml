@@ -1,0 +1,35 @@
+name: SEO deploy guard
+
+# Monorepo-only until the dedicated public action repository and v1 tag exist.
+"on":
+  workflow_dispatch:
+    inputs:
+      preview-url:
+        description: Public HTTPS URL for the preview deployment
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out MirrorMe
+        uses: actions/checkout@v4
+
+      - name: Compare preview with production
+        id: mirrorme
+        uses: johnsiciliano/mirrorme-seo-deploy-guard@v1
+        with:
+          api-key: ${{ secrets.MIRRORME_API_KEY }}
+          production-url: https://example.com
+          preview-url: ${{ inputs.preview-url }}
+          max-pages: "25"
+          min-content-retention: "0.5"
+          ignored-routes: |
+            /health
+            /preview-only
